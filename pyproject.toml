@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-ops-runbook-automation"
+version = "0.1.0"
+description = "Cloud cost waste auditing, PostgreSQL backup restore verification, and redacted Kubernetes pod incident triage."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Bhargav Vuyyuru", email = "Bhargav.vuyyuru3@gmail.com" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34.0"]
+
+[project.scripts]
+cloud-ops = "cloud_ops.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cloud_ops*"]

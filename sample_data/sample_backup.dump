@@ -1,0 +1,5 @@
+PGDMP-SYNTHETIC-FIXTURE-v16
+ARCHIVE_ID=ledger_prod_20261214T0200Z
+TABLES=public.accounts,public.ledger_entries,public.settlement_batches
+FORMAT=custom
+COMPRESSION=zstd

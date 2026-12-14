@@ -1,0 +1,138 @@
+{
+  "backup_id": "pg-ledger-prod-20261214-0200",
+  "dump_path": "sample_backup.dump",
+  "target_database": "verify_ledger_20261214",
+  "expected_sha256": "13bf85395ae22feb82a3087902a250607d9fc727a48dd2848b167d18542ffdb8",
+  "expected_schema_hash": "2dad8ba6d53835773f774a0e2c8f57d3f24fe0112dbe47a864c3f6148e60059f",
+  "expected_schema_columns": [
+    [
+      "public",
+      "accounts",
+      "account_id",
+      "uuid",
+      "NO"
+    ],
+    [
+      "public",
+      "accounts",
+      "status",
+      "text",
+      "NO"
+    ],
+    [
+      "public",
+      "accounts",
+      "created_at",
+      "timestamp with time zone",
+      "NO"
+    ],
+    [
+      "public",
+      "ledger_entries",
+      "entry_id",
+      "bigint",
+      "NO"
+    ],
+    [
+      "public",
+      "ledger_entries",
+      "account_id",
+      "uuid",
+      "NO"
+    ],
+    [
+      "public",
+      "ledger_entries",
+      "amount_cents",
+      "bigint",
+      "NO"
+    ],
+    [
+      "public",
+      "settlement_batches",
+      "batch_id",
+      "text",
+      "NO"
+    ],
+    [
+      "public",
+      "settlement_batches",
+      "settled_at",
+      "timestamp with time zone",
+      "YES"
+    ]
+  ],
+  "expected_min_rows": {
+    "public.accounts": 125000,
+    "public.ledger_entries": 4800000,
+    "public.settlement_batches": 1400
+  },
+  "max_rto_seconds": 180.0,
+  "jobs": 4,
+  "simulation": {
+    "simulated_rto_seconds": 42.6,
+    "restored_row_counts": {
+      "public.accounts": 128450,
+      "public.ledger_entries": 4912300,
+      "public.settlement_batches": 1462
+    },
+    "restored_schema_columns": [
+      [
+        "public",
+        "accounts",
+        "account_id",
+        "uuid",
+        "NO"
+      ],
+      [
+        "public",
+        "accounts",
+        "status",
+        "text",
+        "NO"
+      ],
+      [
+        "public",
+        "accounts",
+        "created_at",
+        "timestamp with time zone",
+        "NO"
+      ],
+      [
+        "public",
+        "ledger_entries",
+        "entry_id",
+        "bigint",
+        "NO"
+      ],
+      [
+        "public",
+        "ledger_entries",
+        "account_id",
+        "uuid",
+        "NO"
+      ],
+      [
+        "public",
+        "ledger_entries",
+        "amount_cents",
+        "bigint",
+        "NO"
+      ],
+      [
+        "public",
+        "settlement_batches",
+        "batch_id",
+        "text",
+        "NO"
+      ],
+      [
+        "public",
+        "settlement_batches",
+        "settled_at",
+        "timestamp with time zone",
+        "YES"
+      ]
+    ]
+  }
+}

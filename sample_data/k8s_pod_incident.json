@@ -1,0 +1,82 @@
+{
+  "cluster": "eks-prod-us-east-1",
+  "pod": {
+    "metadata": {
+      "name": "payments-ledger-worker-7d9c6b8f4-k2m9p",
+      "namespace": "payments-prod"
+    },
+    "spec": {
+      "nodeName": "ip-10-42-18-109.ec2.internal",
+      "containers": [
+        {
+          "name": "ledger-worker",
+          "image": "492018374651.dkr.ecr.us-east-1.amazonaws.com/ledger-worker:2.14.3",
+          "resources": {
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "limits": {
+              "cpu": "1000m",
+              "memory": "512Mi"
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "phase": "Running",
+      "qosClass": "Burstable",
+      "containerStatuses": [
+        {
+          "name": "ledger-worker",
+          "restartCount": 6,
+          "state": {
+            "waiting": {
+              "reason": "CrashLoopBackOff",
+              "message": "back-off 5m0s restarting failed container=ledger-worker"
+            }
+          },
+          "lastState": {
+            "terminated": {
+              "exitCode": 137,
+              "reason": "OOMKilled",
+              "finishedAt": "2026-12-14T09:41:52Z"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Container image already present on machine",
+      "count": 7,
+      "lastTimestamp": "2026-12-14T09:38:01Z"
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: HTTP 503 with upstream DSN postgresql://ledger_app:Pr0d_Sup3rS3cr3t!99@aurora-ledger.cluster-ro.us-east-1.rds.amazonaws.com:5432/ledger",
+      "count": 3,
+      "lastTimestamp": "2026-12-14T09:41:44Z"
+    },
+    {
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container ledger-worker in pod payments-ledger-worker-7d9c6b8f4-k2m9p_payments-prod",
+      "count": 6,
+      "lastTimestamp": "2026-12-14T09:42:10Z"
+    }
+  ],
+  "logs": [
+    "2026-12-14T09:41:12.104Z INFO  [worker] Starting settlement reconciliation batch=2026-12-14-09",
+    "2026-12-14T09:41:13.019Z DEBUG [db] Connected pool to postgresql://ledger_app:Pr0d_Sup3rS3cr3t!99@aurora-ledger.cluster.us-east-1.rds.amazonaws.com:5432/ledger",
+    "2026-12-14T09:41:18.442Z DEBUG [http] Calling partner clearing endpoint Authorization: Bearer tok_test_clearing_98a7bc65de43f210",
+    "2026-12-14T09:41:24.810Z WARN  [auth] Token refresh payload jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJsZWRnZXItd29ya2VyIiwic2NvcGUiOiJzZXR0bGVtZW50In0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "2026-12-14T09:41:39.205Z WARN  [s3] Archiving checkpoint with key AKIAIOSFODNN7EXAMPLE and api_key= partner_key_7712af901c",
+    "2026-12-14T09:41:51.998Z ERROR [memory] RSS reached 511.4 MiB buffering 420000 unpartitioned ledger rows; kernel cgroup limit=512Mi"
+  ]
+}

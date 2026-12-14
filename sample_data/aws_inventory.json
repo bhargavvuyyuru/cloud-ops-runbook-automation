@@ -1,0 +1,221 @@
+{
+  "account_id": "492018374651",
+  "active_ami_snapshot_ids": [
+    "snap-0a11activeami0001"
+  ],
+  "volumes": [
+    {
+      "volume_id": "vol-0f84a29c11d001gp3",
+      "region": "us-east-1",
+      "state": "available",
+      "volume_type": "gp3",
+      "size_gb": 500,
+      "iops": 6000,
+      "throughput_mbps": 250,
+      "idle_days": 34,
+      "tags": {
+        "Environment": "staging",
+        "Service": "settlement-batch"
+      }
+    },
+    {
+      "volume_id": "vol-09c2b81e77f002io2",
+      "region": "us-east-1",
+      "state": "available",
+      "volume_type": "io2",
+      "size_gb": 200,
+      "iops": 4000,
+      "throughput_mbps": 0,
+      "idle_days": 19,
+      "tags": {
+        "Environment": "qa",
+        "Service": "fraud-feature-store"
+      }
+    },
+    {
+      "volume_id": "vol-03a1c77d52b003gp2",
+      "region": "us-west-2",
+      "state": "available",
+      "volume_type": "gp2",
+      "size_gb": 300,
+      "iops": 900,
+      "throughput_mbps": 0,
+      "idle_days": 45,
+      "tags": {
+        "Environment": "dev",
+        "Service": "legacy-analytics"
+      }
+    },
+    {
+      "volume_id": "vol-07e4f12a88c004ret",
+      "region": "us-east-1",
+      "state": "available",
+      "volume_type": "gp3",
+      "size_gb": 1000,
+      "iops": 3000,
+      "throughput_mbps": 125,
+      "idle_days": 60,
+      "tags": {
+        "Environment": "prod",
+        "ops:retain": "true",
+        "Reason": "legal-hold-q3"
+      }
+    },
+    {
+      "volume_id": "vol-01b9d44e22a005use",
+      "region": "us-east-1",
+      "state": "in-use",
+      "volume_type": "gp3",
+      "size_gb": 400,
+      "iops": 3000,
+      "throughput_mbps": 125,
+      "idle_days": 0,
+      "tags": {
+        "Environment": "prod",
+        "Service": "payments-db"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "snap-0b99stale000001",
+      "region": "us-east-1",
+      "volume_id": "vol-0deadbeef001",
+      "size_gb": 800,
+      "age_days": 184,
+      "storage_tier": "standard",
+      "description": "pre-migration snapshot 2026-06"
+    },
+    {
+      "snapshot_id": "snap-0c77stale000002",
+      "region": "us-west-2",
+      "volume_id": "vol-0deadbeef002",
+      "size_gb": 640,
+      "age_days": 122,
+      "storage_tier": "standard",
+      "description": "manual snapshot before schema upgrade"
+    },
+    {
+      "snapshot_id": "snap-0a11activeami0001",
+      "region": "us-east-1",
+      "volume_id": "vol-0baseimage001",
+      "size_gb": 50,
+      "age_days": 210,
+      "storage_tier": "standard",
+      "description": "golden-ami-backing-snapshot"
+    },
+    {
+      "snapshot_id": "snap-0d22recent000003",
+      "region": "us-east-1",
+      "volume_id": "vol-01b9d44e22a005use",
+      "size_gb": 400,
+      "age_days": 12,
+      "storage_tier": "standard",
+      "description": "weekly automated backup"
+    }
+  ],
+  "addresses": [
+    {
+      "allocation_id": "eipalloc-0451unattached01",
+      "public_ip": "52.204.18.91",
+      "region": "us-east-1",
+      "association_id": null,
+      "idle_days": 41,
+      "tags": {
+        "Environment": "staging",
+        "Owner": "network-sandbox"
+      }
+    },
+    {
+      "allocation_id": "eipalloc-0892unattached02",
+      "public_ip": "44.231.109.14",
+      "region": "us-west-2",
+      "association_id": null,
+      "idle_days": 16,
+      "tags": {
+        "Environment": "dev"
+      }
+    },
+    {
+      "allocation_id": "eipalloc-0110attachedprod",
+      "public_ip": "3.218.74.200",
+      "region": "us-east-1",
+      "association_id": "eipassoc-0aa11223344556677",
+      "idle_days": 0,
+      "tags": {
+        "Environment": "prod",
+        "Service": "nat-gateway-az1"
+      }
+    }
+  ],
+  "iam_policies": [
+    {
+      "policy_name": "LegacyJenkinsAdminBreakglass",
+      "policy_arn": "arn:aws:iam::492018374651:policy/LegacyJenkinsAdminBreakglass",
+      "attached_principals": [
+        "ci-legacy-deploy-role"
+      ],
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "FullAdminWildcard",
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "policy_name": "BroadIamAndKmsOperator",
+      "policy_arn": "arn:aws:iam::492018374651:policy/BroadIamAndKmsOperator",
+      "attached_principals": [
+        "platform-adhoc-ops-role"
+      ],
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "UnscopedPrivilegeEscalation",
+            "Effect": "Allow",
+            "Action": [
+              "iam:PassRole",
+              "iam:AttachRolePolicy",
+              "kms:*"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "policy_name": "CloudWatchReadOnlyObserver",
+      "policy_arn": "arn:aws:iam::492018374651:policy/CloudWatchReadOnlyObserver",
+      "attached_principals": [
+        "grafana-metrics-reader"
+      ],
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "MetricsRead",
+            "Effect": "Allow",
+            "Action": [
+              "cloudwatch:Describe*",
+              "cloudwatch:Get*",
+              "cloudwatch:List*"
+            ],
+            "Resource": "*"
+          },
+          {
+            "Sid": "ExplicitRegionGuardrail",
+            "Effect": "Deny",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  ]
+}
